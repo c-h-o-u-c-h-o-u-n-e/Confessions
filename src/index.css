@@ -1,0 +1,194 @@
+/* Polices modernes */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap');
+
+/* Police Amandine personnalisée */
+@font-face {
+  font-family: 'Amandine';
+  src: url('/src/public/fonts/Amandine.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Palette inspirée des images: rose corail, pêche, et touches bordeaux */
+    --color-background: 0 0% 100%;
+    --color-foreground: 345 50% 30%;
+    --color-primary: 352 80% 60%;
+    --color-primary-foreground: 0 0% 100%;
+    --color-secondary: 15 85% 68%;
+    --color-secondary-foreground: 345 50% 30%;
+    --color-tertiary: 340 60% 88%;
+    --color-tertiary-foreground: 345 50% 30%;
+    --color-neutral: 10 20% 96%;
+    --color-neutral-foreground: 345 50% 30%;
+    --color-success: 140 50% 45%;
+    --color-success-foreground: 0 0% 100%;
+    --color-warning: 35 85% 50%;
+    --color-warning-foreground: 0 0% 100%;
+    --color-destructive: 0 75% 55%;
+    --color-destructive-foreground: 0 0% 100%;
+    --color-muted: 345 20% 94%;
+    --color-muted-foreground: 345 30% 55%;
+    --color-accent: 345 75% 65%;
+    --color-accent-foreground: 0 0% 100%;
+    --color-popover: 0 0% 100%;
+    --color-popover-foreground: 345 50% 30%;
+    --color-card: 0 0% 100%;
+    --color-card-foreground: 345 50% 30%;
+    --color-surface: 345 25% 98%;
+    --color-surface-foreground: 345 50% 30%;
+    --color-border: 345 25% 90%;
+    --color-input: 0 0% 100%;
+    --color-ring: 352 80% 60%;
+    --color-dark-gray: #3a2a2f; /* Gray with a hint of red */
+
+    /* Polices */
+    --font-handwriting: "Amandine", cursive;
+    --font-script: "Amandine", cursive;
+    --font-serif: "Amandine", cursive;
+    --font-body: "Amandine", cursive;
+    --font-sans: "Amandine", cursive;
+  }
+
+  * {
+    @apply border-border;
+    letter-spacing: 0.06rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-foreground;
+    font-family: var(--font-body);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    position: relative;
+    background: white;
+  }
+
+  /* Background aquarelle en fond */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/src/public/images/background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Amandine en silhouette sur le côté droit */
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: 0;
+    right: 5%;
+    width: 300px;
+    height: 600px;
+    background-image: url('/src/public/images/amandine-01.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: bottom right;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Container principal au-dessus des backgrounds */
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Polices */
+  .handwriting {
+    font-family: var(--font-handwriting);
+  }
+
+  .script {
+    font-family: var(--font-script);
+  }
+
+  .serif {
+    font-family: var(--font-serif);
+  }
+
+  /* Glass morphism card */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow:
+      0 8px 32px rgba(236, 72, 153, 0.1),
+      0 2px 8px rgba(236, 72, 153, 0.05);
+  }
+
+  /* Hover lift effect */
+  .hover-lift {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 12px 40px rgba(236, 72, 153, 0.15),
+      0 4px 12px rgba(236, 72, 153, 0.08);
+  }
+
+  /* Texte avec gradient */
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(352, 80%, 60%), hsl(15, 85%, 68%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+  }
+
+  /* Shadow élégante */
+  .elegant-shadow {
+    box-shadow:
+      0 10px 30px -5px rgba(236, 72, 153, 0.12),
+      0 4px 10px -2px rgba(236, 72, 153, 0.06);
+  }
+
+  /* Bouton premium */
+  .btn-premium {
+    background: linear-gradient(135deg, hsl(352, 80%, 60%), hsl(345, 75%, 65%));
+    box-shadow:
+      0 4px 15px rgba(236, 72, 153, 0.3),
+      0 2px 5px rgba(236, 72, 153, 0.2);
+    transition: all 0.3s ease;
+  }
+
+  .btn-premium:hover {
+    box-shadow:
+      0 6px 20px rgba(236, 72, 153, 0.4),
+      0 3px 8px rgba(236, 72, 153, 0.3);
+    transform: translateY(-2px);
+  }
+  
+  /* Dark gray filter for SVG icons */
+  .svg-dark-gray {
+    filter: invert(17%) sepia(9%) saturate(1094%) hue-rotate(314deg) brightness(94%) contrast(88%);
+  }
+}
